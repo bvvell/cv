@@ -81,30 +81,6 @@
             >
               Telegram
             </a>
-            <a
-              v-if="SOCIAL_LINKS.instagram"
-              :href="SOCIAL_LINKS.instagram"
-              target="_blank"
-              rel="me noopener noreferrer"
-            >
-              Instagram
-            </a>
-            <a
-              v-if="SOCIAL_LINKS.threads"
-              :href="SOCIAL_LINKS.threads"
-              target="_blank"
-              rel="me noopener noreferrer"
-            >
-              Threads
-            </a>
-            <a
-              v-if="SOCIAL_LINKS.youtube"
-              :href="SOCIAL_LINKS.youtube"
-              target="_blank"
-              rel="me noopener noreferrer"
-            >
-              YouTube
-            </a>
           </div>
 
           <p
@@ -155,6 +131,35 @@
               {{ postsCopy[notesLocale].allPosts }}
             </router-link>
           </section>
+
+          <!-- Why apart from the work links above: these are personal (photos, rides,
+               nature sounds), so they sit with the notes, not next to LinkedIn. -->
+          <div class="home__personal">
+            <a
+              v-if="SOCIAL_LINKS.instagram"
+              :href="SOCIAL_LINKS.instagram"
+              target="_blank"
+              rel="me noopener noreferrer"
+            >
+              Instagram
+            </a>
+            <a
+              v-if="SOCIAL_LINKS.threads"
+              :href="SOCIAL_LINKS.threads"
+              target="_blank"
+              rel="me noopener noreferrer"
+            >
+              Threads
+            </a>
+            <a
+              v-if="SOCIAL_LINKS.youtube"
+              :href="SOCIAL_LINKS.youtube"
+              target="_blank"
+              rel="me noopener noreferrer"
+            >
+              YouTube
+            </a>
+          </div>
         </div>
 
         <img

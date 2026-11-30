@@ -137,6 +137,27 @@ h1 {
   font-weight: 500;
 }
 
+// Personal channels under the notes: smaller and muted so the work links above lead.
+.home__personal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+
+  a,
+  a:visited {
+    color: var(--muted);
+  }
+
+  a:hover,
+  a:focus-visible {
+    color: var(--ink);
+  }
+}
+
 // Stands in the same slot as the notes list, on the English page only.
 .home__notes-hint {
   margin: 2.5rem 0 0;
