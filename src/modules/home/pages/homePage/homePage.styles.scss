@@ -137,12 +137,26 @@ h1 {
   font-weight: 500;
 }
 
-// Personal channels under the notes: smaller and muted so the work links above lead.
+// Notes heading with the personal channels on the same line.
+.home__notes-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1.75rem;
+  row-gap: 0.35rem;
+  margin: 0 0 0.35rem;
+
+  .home__notes-title {
+    margin: 0;
+  }
+}
+
+// Personal channels next to the notes: smaller and muted so the work links above lead.
 .home__personal {
   display: flex;
   flex-wrap: wrap;
   gap: 1.25rem;
-  margin-top: 1.25rem;
   font-family: var(--font-sans);
   font-size: var(--fs-meta);
   font-weight: 500;
@@ -155,6 +169,10 @@ h1 {
   a:hover,
   a:focus-visible {
     color: var(--ink);
+  }
+
+  &--below {
+    margin-top: 1.25rem;
   }
 }
 

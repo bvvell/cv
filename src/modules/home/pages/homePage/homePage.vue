@@ -102,12 +102,25 @@
             class="home__notes"
             aria-labelledby="home-notes-title"
           >
-            <h2
-              id="home-notes-title"
-              class="home__notes-title"
-            >
-              {{ postsCopy[notesLocale].eyebrow }}
-            </h2>
+            <div class="home__notes-head">
+              <h2
+                id="home-notes-title"
+                class="home__notes-title"
+              >
+                {{ postsCopy[notesLocale].eyebrow }}
+              </h2>
+              <div class="home__personal">
+                <a
+                  v-for="link in PERSONAL_LINKS"
+                  :key="link.label"
+                  :href="link.href"
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                >
+                  {{ link.label }}
+                </a>
+              </div>
+            </div>
             <ul class="home__notes-list">
               <li
                 v-for="post in latestPosts"
@@ -132,32 +145,19 @@
             </router-link>
           </section>
 
-          <!-- Why apart from the work links above: these are personal (photos, rides,
-               nature sounds), so they sit with the notes, not next to LinkedIn. -->
-          <div class="home__personal">
+          <!-- No notes heading here (English hint, or no posts): the row goes under the text. -->
+          <div
+            v-if="!(notesLocale && latestPosts.length)"
+            class="home__personal home__personal--below"
+          >
             <a
-              v-if="SOCIAL_LINKS.instagram"
-              :href="SOCIAL_LINKS.instagram"
+              v-for="link in PERSONAL_LINKS"
+              :key="link.label"
+              :href="link.href"
               target="_blank"
               rel="me noopener noreferrer"
             >
-              Instagram
-            </a>
-            <a
-              v-if="SOCIAL_LINKS.threads"
-              :href="SOCIAL_LINKS.threads"
-              target="_blank"
-              rel="me noopener noreferrer"
-            >
-              Threads
-            </a>
-            <a
-              v-if="SOCIAL_LINKS.youtube"
-              :href="SOCIAL_LINKS.youtube"
-              target="_blank"
-              rel="me noopener noreferrer"
-            >
-              YouTube
+              {{ link.label }}
             </a>
           </div>
         </div>
@@ -213,6 +213,14 @@ const LATEST_POSTS_LIMIT = 3
 
 const cvData = useCvData()
 const SOCIAL_LINKS = cvData.personal.contacts
+
+// Why apart from the work links under the CV: these are personal (photos, rides,
+// nature sounds), so they sit with the notes, not next to LinkedIn.
+const PERSONAL_LINKS = [
+  {label: 'Instagram', href: SOCIAL_LINKS.instagram},
+  {label: 'Threads', href: SOCIAL_LINKS.threads},
+  {label: 'YouTube', href: SOCIAL_LINKS.youtube}
+].filter((link) => link.href)
 const role = cvData.personal.homeSubtitle
 
 // Why: the prerendered page is English — that is what Google indexes and what a
