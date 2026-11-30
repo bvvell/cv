@@ -84,5 +84,21 @@
     "title": "Под капотом",
     "subtitle": "Офлайн без Workbox, бэкапы и деплой, который проверяет себя.",
     "caption": "Vue 3 · Ionic · Vite · GitHub Actions"
+  },
+  {
+    "slug": "vodhulle",
+    "locale": "be",
+    "eyebrow": "YouTube-канал · лістапад 2026",
+    "title": "Водгулле",
+    "subtitle": "Гукі прыроды без музыкі і слоў. Бясшвоўныя лупы.",
+    "caption": "7 Shorts · гадзінны вадаспад · двухгадзінныя парогі"
+  },
+  {
+    "slug": "vodhulle",
+    "locale": "ru",
+    "eyebrow": "YouTube-канал · ноябрь 2026",
+    "title": "Водгулле",
+    "subtitle": "Звуки природы без музыки и слов. Бесшовные лупы.",
+    "caption": "7 Shorts · часовой водопад · двухчасовые пороги"
   }
 ]
