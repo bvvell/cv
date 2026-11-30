@@ -97,6 +97,14 @@
             >
               Threads
             </a>
+            <a
+              v-if="SOCIAL_LINKS.youtube"
+              :href="SOCIAL_LINKS.youtube"
+              target="_blank"
+              rel="me noopener noreferrer"
+            >
+              YouTube
+            </a>
           </div>
 
           <p

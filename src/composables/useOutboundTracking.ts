@@ -19,7 +19,8 @@ const CONTACT_HOSTS: Record<string, string> = {
     'instagram.com': 'instagram',
     'threads.net': 'threads',
     'threads.com': 'threads',
-    'github.com': 'github'
+    'github.com': 'github',
+    'youtube.com': 'youtube'
 }
 
 const DOWNLOAD_EXTENSIONS = /\.(pdf|gpx|zip|csv)$/i

@@ -142,7 +142,8 @@ export function useSiteHead() {
             cvData.personal.contacts.github,
             cvData.personal.contacts.telegram,
             cvData.personal.contacts.instagram,
-            cvData.personal.contacts.threads
+            cvData.personal.contacts.threads,
+            cvData.personal.contacts.youtube
         ].filter(Boolean)
 
         ldGraph.push({

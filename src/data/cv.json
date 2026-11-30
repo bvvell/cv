@@ -11,7 +11,8 @@
       "github": "https://github.com/bvvell",
       "telegram": "https://t.me/biarnky",
       "instagram": "https://www.instagram.com/biarnky/",
-      "threads": "https://www.threads.net/@biarnky"
+      "threads": "https://www.threads.net/@biarnky",
+      "youtube": "https://www.youtube.com/@vodhulle"
     }
   },
   "summary": "Front-end developer with {experienceYears} years of experience, since 2019 on internal back-office platforms built with Vue and TypeScript. Owns apps end to end in a micro-frontend architecture, from first screens to migrations and production support. Focused on maintainable code, reliable API integrations and consistent UI across many apps. Comfortable with design systems, performance-conscious builds (bundle budgets, offline precaching) and distributed teams.",
