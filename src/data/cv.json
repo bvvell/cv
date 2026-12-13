@@ -16,6 +16,7 @@
     }
   },
   "summary": "Front-end developer with {experienceYears} years of experience, since 2019 on internal back-office platforms built with Vue and TypeScript. Primary developer on 7 of 15+ Vue micro-frontends, owning them end to end, from first screens to migrations and production support. Focused on maintainable code, reliable API integrations and consistent UI across many apps. Comfortable with design systems, performance-conscious builds (bundle budgets, offline precaching) and distributed teams.",
+  "coreStack": ["Vue 3", "TypeScript", "Pinia", "Vite", "Micro-frontends (single-spa)", "Element Plus", "REST APIs", "Vitest", "Playwright"],
   "skills": {
     "title": "Skills",
     "items": [

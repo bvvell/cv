@@ -23,7 +23,10 @@
       </router-link>
       <article class="cv-body">
         <cv-header :personal="cvData.personal" />
-        <cv-summary :summary="cvData.summary" />
+        <cv-summary
+          :summary="cvData.summary"
+          :core-stack="cvData.coreStack"
+        />
         <!-- Why this order: a reader skimming for ten seconds should meet the work and its results before the skill lists. -->
         <cv-experience :experience="cvData.experience" />
         <cv-projects :projects="cvData.projects" />

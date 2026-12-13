@@ -6,6 +6,16 @@ import CvSkills from '../cvSkills/cvSkills.vue'
 import CvSummary from '../cvSummary/cvSummary.vue'
 
 describe('cv presentational components', () => {
+    it('renders the core stack under the summary', () => {
+        const wrapper = mount(CvSummary, {props: {summary: 'Front-end developer.', coreStack: ['Vue 3', 'TypeScript']}})
+        expect(wrapper.find('.core-stack').text()).toBe('Core stack: Vue 3 · TypeScript')
+    })
+
+    it('omits the core stack line when there is none', () => {
+        const wrapper = mount(CvSummary, {props: {summary: 'Front-end developer.'}})
+        expect(wrapper.find('.core-stack').exists()).toBe(false)
+    })
+
     it('renders the summary', () => {
         const wrapper = mount(CvSummary, {props: {summary: 'Front-end developer.'}})
         expect(wrapper.get('h2').text()).toBe('Summary')
