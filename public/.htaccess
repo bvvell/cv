@@ -10,6 +10,12 @@
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
@@ -109,11 +115,23 @@
   # Apache/DirectoryIndex serves index.html automatically.
   # --------------------------------------------------
 
-  # --------------------------------------------------
-  # SPA fallback
-  # Only when neither a real file nor directory exists.
-  # --------------------------------------------------
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+  # No SPA fallback: every real route is prerendered, so anything else is
+  # missing and gets the 404 page below with a real 404 status. A fallback to
+  # index.html answered 200 with a copy of the home page for any URL.
+</IfModule>
+
+# The prerendered not-found page (scripts/generate-sitemap.mjs moves it here).
+ErrorDocument 404 /404.html
+
+# --------------------------------------------------
+# Caching
+#
+# Built assets carry a content hash in their name, so they never change:
+# cache them for a year. HTML is revalidated on every visit (ETag), so a
+# deploy shows at once. Everything else keeps the host's default.
+# --------------------------------------------------
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
 </IfModule>

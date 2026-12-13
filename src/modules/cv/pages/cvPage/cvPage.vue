@@ -24,12 +24,13 @@
       <article class="cv-body">
         <cv-header :personal="cvData.personal" />
         <cv-summary :summary="cvData.summary" />
+        <!-- Why this order: a reader skimming for ten seconds should meet the work and its results before the skill lists. -->
+        <cv-experience :experience="cvData.experience" />
+        <cv-projects :projects="cvData.projects" />
         <cv-skills
           :skills="cvData.skills"
           :technologies="cvData.technologies"
         />
-        <cv-experience :experience="cvData.experience" />
-        <cv-projects :projects="cvData.projects" />
         <cv-education
           :education="cvData.education"
           :courses="cvData.courses"

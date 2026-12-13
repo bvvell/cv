@@ -6,6 +6,8 @@
  */
 export interface Personal {
     name: string
+    /** Role line under the name; the same string the home page and JSON-LD `jobTitle` use. */
+    homeSubtitle?: string
     location: string
     contacts: {
         email: string

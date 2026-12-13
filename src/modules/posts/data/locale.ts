@@ -133,7 +133,7 @@ export const postsCopy: Record<PostLocale, PostsCopy> = {
         allPosts: 'Усе запісы',
         rssLabel: 'RSS',
         siteName: 'Uladzimir Biarnatski',
-        titleSuffix: 'bvvell.site',
+        titleSuffix: 'Uladzimir Biarnatski',
         shareHint: 'Поўны тэкст і прыклады — на маім сайце.',
         seoNotFoundTitle: 'Запіс не знойдзены — Запісы — Uladzimir Biarnatski',
         seoNotFoundDescription: 'Старонка недаступная.'
@@ -155,7 +155,7 @@ export const postsCopy: Record<PostLocale, PostsCopy> = {
         allPosts: 'Все заметки',
         rssLabel: 'RSS',
         siteName: 'Uladzimir Biarnatski',
-        titleSuffix: 'bvvell.site',
+        titleSuffix: 'Uladzimir Biarnatski',
         shareHint: 'Полный текст и примеры — на моём сайте.',
         seoNotFoundTitle: 'Заметка не найдена — Заметки — Uladzimir Biarnatski',
         seoNotFoundDescription: 'Страница недоступна.'

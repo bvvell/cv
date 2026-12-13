@@ -56,9 +56,9 @@ $bp-lg: 1024px;
   }
 }
 
-@mixin two-col-to-one($gap-desktop, $gap-mobile, $bp: $bp-lg) {
+@mixin two-col-to-one($gap-desktop, $gap-mobile, $bp: $bp-lg, $columns: repeat(2, 1fr)) {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: $columns;
   gap: $gap-desktop;
 
   @include down($bp) {

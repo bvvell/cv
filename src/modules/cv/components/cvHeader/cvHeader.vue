@@ -1,6 +1,12 @@
 <template>
   <div class="cv-header">
     <h1>{{ personal.name }}</h1>
+    <p
+      v-if="personal.homeSubtitle"
+      class="cv-role"
+    >
+      {{ personal.homeSubtitle }}
+    </p>
     <div class="contacts">
       <span>{{ personal.location }}</span>
       <span><a :href="`mailto:${personal.contacts.email}`">{{ personal.contacts.email }}</a></span>
@@ -18,12 +24,16 @@
           rel="me noopener noreferrer"
         >GitHub</a>
       </span>
+      <!-- Why: the PDF is the copy people forward; the printed page is that PDF, so the link stays off paper. -->
+      <span class="cv-pdf">
+        <a href="/cv.pdf">Download PDF</a>
+      </span>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-// Why: top CV block — name and quick contact info.
+// Why: top CV block — name, role and quick contact info, plus the PDF link on screen.
 import type {Personal} from './cvHeader.types'
 
 defineProps<{

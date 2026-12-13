@@ -3,6 +3,8 @@
 
 .cv-skills {
   .columns {
-    @include m.two-col-to-one(var(--space-8), var(--space-6));
+    // Why 3:2: skill lines are sentences and wrapped on every line at an even split,
+    // while the technology names are short.
+    @include m.two-col-to-one(var(--space-8), var(--space-6), $columns: minmax(0, 3fr) minmax(0, 2fr));
   }
 }

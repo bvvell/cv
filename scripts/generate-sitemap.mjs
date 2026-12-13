@@ -3,7 +3,8 @@ import path from 'node:path'
 import {resolveSiteEnv} from './lib/site-env.mjs'
 
 /**
- * Generates `dist/sitemap.xml`, `dist/robots.txt` and copies `.htaccess`.
+ * Generates `dist/sitemap.xml`, `dist/robots.txt`, copies `.htaccess` and moves the
+ * prerendered not-found page to `dist/404.html`.
  *
  * Why:
  * - Static hosting needs real files in `dist/` (no server-side sitemap generator).
@@ -54,13 +55,19 @@ const postRoutes = posts.map(postPath)
 
 const routes = Array.from(new Set([...staticRoutes, ...postRoutes])).map(withTrailingSlash)
 
-// Why lastmod: post pages change on their publish date; every other page reflects the
-// current build (CV copy, latest-posts list), so it gets today's date.
+// Why lastmod: a post changes on its publish date, and a post list or the home page
+// (which shows the latest posts) changes when its newest post appears. The CV has no
+// such date, so it gets the build date.
 const dateByRoute = new Map()
-for (const post of posts) {
-    const route = postPath(post)
+const raise = (route, date) => {
+    if (!date) return
     const existing = dateByRoute.get(route)
-    if (!existing || post.date > existing) dateByRoute.set(route, post.date)
+    if (!existing || date > existing) dateByRoute.set(route, date)
+}
+for (const post of posts) {
+    raise(postPath(post), post.date)
+    raise(post.locale === 'ru' ? '/posts/ru/' : '/posts/', post.date)
+    raise('/', post.date)
 }
 const buildDate = new Date().toISOString().slice(0, 10)
 const lastmodFor = (route) => dateByRoute.get(route) || buildDate
@@ -94,6 +101,15 @@ Sitemap: ${baseUrl}/sitemap.xml
 fs.mkdirSync(distDir, {recursive: true})
 fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemap)
 fs.writeFileSync(path.join(distDir, 'robots.txt'), robots)
+
+// Why: vite-ssg writes the '/404' route as dist/404/index.html; the server's
+// ErrorDocument wants one file, and /404/ must not exist as a page of its own.
+const notFoundDir = path.join(distDir, '404')
+const notFoundPage = path.join(notFoundDir, 'index.html')
+if (fs.existsSync(notFoundPage)) {
+  fs.renameSync(notFoundPage, path.join(distDir, '404.html'))
+  fs.rmSync(notFoundDir, {recursive: true, force: true})
+}
 
 const htaccessSrc = path.join(root, 'public', '.htaccess')
 const htaccessDest = path.join(distDir, '.htaccess')

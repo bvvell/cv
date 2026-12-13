@@ -1,11 +1,6 @@
 @use '@/styles/mixins' as m;
 @use '@/styles/tokens' as t;
 
-@page {
-  size: A4;
-  margin: 18mm;
-}
-
 .cv-page {
   :global(html.js) & {
     .cv-body {

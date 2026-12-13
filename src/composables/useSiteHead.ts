@@ -4,6 +4,7 @@ import {useHead} from '@unhead/vue'
 import postsIndex from '@/modules/posts/posts-index.json'
 import {cvData} from '@/data/cvData'
 import {ensureTrailingSlash} from '@/utils/url'
+import {RouteName} from '@/router/routeNames'
 import {
     POST_LOCALES,
     htmlLang,
@@ -58,6 +59,14 @@ export function useSiteHead() {
     const isPostsIndex = computed(
         () => route.name === 'posts' || route.name === 'posts-ru'
     )
+
+    // Why: a missing page is served as 404.html with a real 404 status; it must not be
+    // indexed or claim a canonical URL, and neither may a post URL with no post behind it.
+    const isNotFound = computed(() => {
+        if (route.name === RouteName.NotFound) return true
+        if (!isPostPage.value) return false
+        return !hasPost(postLocale.value ?? 'be', String(route.params?.slug ?? ''))
+    })
 
     const baseUrl = computed(() => {
         const envUrl = import.meta.env.VITE_SITE_URL
@@ -154,7 +163,9 @@ export function useSiteHead() {
             description: cvData.summary,
             email: `mailto:${cvData.personal.contacts.email}`,
             url: base || undefined,
-            image: fallbackImage.value,
+            // Why the avatar, not the share card: the card is a text image, and the avatar is
+            // the picture of the person that the home page shows.
+            image: base ? `${base}/av.png` : '/av.png',
             sameAs,
             knowsAbout: [
                 ...(cvData.skills?.items ?? []),
@@ -259,9 +270,14 @@ export function useSiteHead() {
             }
         }
 
-        const links: {rel: string; href: string; hreflang?: string}[] = []
-        if (meta.url) {
+        const links: {rel: string; href: string; hreflang?: string; as?: 'image'}[] = []
+        if (meta.url && !isNotFound.value) {
             links.push({rel: 'canonical', href: meta.url})
+        }
+        // Why only on the home page: it is the one page that shows the avatar above the fold;
+        // elsewhere it is absent or a lazy footer image, and a preload would defeat that.
+        if (route.name === RouteName.Home) {
+            links.push({rel: 'preload', href: '/av.png', as: 'image'})
         }
         // Only emit hreflang links when a real alternate exists (more than one locale).
         if (base && alternateLocales.length > 1) {
@@ -273,6 +289,7 @@ export function useSiteHead() {
         }
 
         const metaTags = [
+            {name: 'robots', content: isNotFound.value ? 'noindex' : 'index,follow'},
             {name: 'description', content: meta.description},
             {property: 'og:site_name', content: cvData.personal.name},
             {property: 'og:title', content: meta.title},
