@@ -15,7 +15,8 @@
       "youtube": "https://www.youtube.com/@vodhulle"
     }
   },
-  "summary": "Front-end developer with {experienceYears} years of experience, since 2019 on internal back-office platforms built with Vue and TypeScript. Owns apps end to end in a micro-frontend architecture, from first screens to migrations and production support. Focused on maintainable code, reliable API integrations and consistent UI across many apps. Comfortable with design systems, performance-conscious builds (bundle budgets, offline precaching) and distributed teams.",
+  "summary": "Front-end developer with {experienceYears} years of experience, since 2019 on internal back-office platforms built with Vue and TypeScript. Primary developer on 7 of 15+ Vue micro-frontends, owning them end to end, from first screens to migrations and production support. Focused on maintainable code, reliable API integrations and consistent UI across many apps. Comfortable with design systems, performance-conscious builds (bundle budgets, offline precaching) and distributed teams.",
+  "coreStack": ["Vue 3", "TypeScript", "Pinia", "Vite", "Micro-frontends (single-spa)", "Element Plus", "REST APIs", "Vitest", "Playwright"],
   "skills": {
     "title": "Skills",
     "items": [
@@ -151,13 +152,13 @@
         "stack": "Vue 2, Vuex, Element UI, Chart.js, Cypress"
       },
       {
-        "name": "I Checked (side project)",
+        "name": "iChecked (side project)",
         "url": "https://ichecked.app/",
-        "summary": "Offline-first PWA for reusable checklists in four languages: templates, step-by-step check runs, completion history.",
+        "summary": "Offline-first checklist app in four languages, live in the App Store for iPhone and as an installable PWA: templates, step-by-step check runs, completion history.",
         "contribution": [
           "Built and shipped solo, prototype to production: a keyboard-accessible UI, a local-first data layer, and backup/restore that validates a file before replacing local data",
           "Offline support without Workbox: a custom Vite plugin generates the service worker and precaches hashed build output",
-          "Capacitor builds for iOS and Android with native local notifications, sharing and on-device storage",
+          "Capacitor iOS build with native local notifications, sharing and on-device storage, released in the App Store in December 2026",
           "Dependency-free static generator for the marketing site in all four locales (BE, UK, RU, EN), with no runtime JavaScript",
           "GitHub Actions CI/CD that deploys two sites (landing and PWA): lint, unit and e2e tests, an enforced bundle budget, and a post-deploy check that production serves the deployed revision"
         ],

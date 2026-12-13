@@ -28,7 +28,7 @@ pnpm preview    # serve dist/ at http://localhost:4173
 | `/cv/` | Full CV; also exported as `cv.pdf` (A4) on deploy |
 | `/posts/`, `/posts/ru/` | Post lists, Belarusian and Russian |
 | `/posts/:slug/`, `/posts/ru/:slug/` | A single post |
-| anything else | 404 page |
+| anything else | 404 page, served as `404.html` with a real 404 status and `noindex` |
 
 ## 📁 Project Structure
 
@@ -161,8 +161,9 @@ it cannot find a deployed site there.
 
 After the upload, `pnpm deploy:check` fetches the live site and asserts that
 `version.json` carries the revision just deployed and that every page, the sitemap,
-both feeds and `cv.pdf` are served under the canonical domain. The same checks run
-locally against a preview build:
+both feeds and `cv.pdf` are served under the canonical domain, and that a missing
+page answers 404 (that last check runs only against the live host, since `pnpm preview`
+falls back to `index.html`). The other checks run locally against a preview build:
 
 ```bash
 pnpm preview

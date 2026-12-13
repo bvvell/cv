@@ -39,7 +39,7 @@ export const routes: RouteRecordRaw[] = [
         component: () => import('@/modules/cv/pages/cvPage/cvPage.vue'),
         meta: {
             title: 'Uladzimir Biarnatski — CV',
-            description: 'Experience, skills, and education — Vue/TypeScript, responsive UI, performance, and real-world product work.'
+            description: `UI engineer / front-end developer, ${EXPERIENCE_YEARS} years: Vue 3, TypeScript and micro-frontends for back-office platforms. Full CV with a PDF to download.`
         }
     },
     {
@@ -53,7 +53,7 @@ export const routes: RouteRecordRaw[] = [
         component: () => import('@/modules/posts/pages/postsIndexPage/postsIndexPage.vue'),
         meta: {
             title: 'Запісы — Uladzimir Biarnatski',
-            description: 'Запісы пра ровар, здымкі і ўласныя невялікія праекты.',
+            description: 'Запісы пра ровар і гравійныя гонкі, маршруты з GPX, здымкі і ўласныя невялікія праекты — ад Telegram-бота да YouTube-канала.',
             locale: 'be'
         }
     },
@@ -68,7 +68,7 @@ export const routes: RouteRecordRaw[] = [
         component: () => import('@/modules/posts/pages/postsIndexPage/postsIndexPage.vue'),
         meta: {
             title: 'Заметки — Uladzimir Biarnatski',
-            description: 'Заметки про велосипед, съёмки и свои небольшие проекты.',
+            description: 'Заметки про велосипед и гравийные гонки, маршруты с GPX, съёмки и свои небольшие проекты — от Telegram-бота до YouTube-канала.',
             locale: 'ru'
         }
     },

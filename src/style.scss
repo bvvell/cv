@@ -170,7 +170,7 @@ a {
 // ── Print ──────────────────────────────────────────────────────
 @page {
   size: A4;
-  margin: 18mm;
+  margin: 12mm 14mm;
 }
 
 @media print {
@@ -196,5 +196,99 @@ a {
 
   h3 {
     margin: 0.75rem 0 0.25rem;
+  }
+}
+
+// ── CV on paper ────────────────────────────────────────────────
+// Why: the printed /cv/ is the PDF people forward, and it should fit two A4 pages
+// (it ran to five). Smaller type and tighter rhythm do most of it; the technology
+// list runs inline, and the footer repeats the header's contacts, so it is dropped.
+// `!important` because these override scoped component styles, which carry a data
+// attribute and would otherwise win on specificity.
+@media print {
+  html {
+    font-size: 11px !important;
+  }
+
+  body {
+    line-height: 1.38 !important;
+  }
+
+  .cv-body {
+    gap: 0.9rem !important;
+
+    h1 {
+      font-size: 2.1rem !important;
+    }
+
+    h2 {
+      margin: 0 0 0.35rem !important;
+      font-size: 1.3rem !important;
+    }
+
+    h3 {
+      margin: 0.5rem 0 0.15rem !important;
+    }
+
+    ul {
+      gap: 0.1rem !important;
+      margin-top: 0.2rem !important;
+      margin-bottom: 0.2rem !important;
+    }
+
+    li {
+      margin: 0 !important;
+      break-inside: avoid;
+    }
+
+    p {
+      margin-top: 0.2rem !important;
+      margin-bottom: 0.2rem !important;
+    }
+
+    dd {
+      break-inside: avoid;
+    }
+  }
+
+  .cv-skills {
+    .columns {
+      grid-template-columns: 1fr !important;
+      gap: 0.6rem !important;
+    }
+
+    .col + .col {
+      ul {
+        display: block !important;
+        padding-left: 0 !important;
+        list-style: none !important;
+      }
+
+      li {
+        display: inline !important;
+
+        &:not(:last-child)::after {
+          content: ' · ';
+        }
+      }
+    }
+  }
+
+  .cv-education {
+    .columns {
+      gap: 0.6rem !important;
+    }
+
+    dd {
+      margin: 0.1rem 0 0.3rem !important;
+    }
+
+    ul + h2 {
+      margin-top: 0.6rem !important;
+    }
+  }
+
+  .cv-footer {
+    display: none !important;
   }
 }

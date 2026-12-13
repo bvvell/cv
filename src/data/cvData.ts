@@ -9,7 +9,7 @@ import rawCvData from './cv.json'
  * - A fixed string, not a value computed from the current date: the site is
  *   prerendered, and a number that changes between build and visit would flip on hydration.
  */
-export const EXPERIENCE_YEARS = '10+'
+export const EXPERIENCE_YEARS = '14+'
 
 const EXPERIENCE_YEARS_TOKEN = '{experienceYears}'
 

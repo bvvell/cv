@@ -261,7 +261,9 @@ export default defineConfig(() => ({
         includedRoutes() {
             // Keep the list explicit to avoid accidentally generating unwanted routes.
             const staticRoutes = ['/', '/cv/', '/posts/', '/posts/ru/']
-            return [...staticRoutes, ...postRoutes]
+            // Why '/404': it renders the catch-all page, which the build moves to
+            // dist/404.html for the server's ErrorDocument. It is not in the sitemap.
+            return [...staticRoutes, ...postRoutes, '/404']
         }
     },
     css: {

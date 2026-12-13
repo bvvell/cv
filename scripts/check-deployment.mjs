@@ -122,4 +122,16 @@ for (const [route, marker] of FILE_ROUTES) {
     await expectText(`${FETCH_BASE}${route}`, marker)
 }
 
+// A missing page must answer 404 with the not-found page, not 200 with a copy of the
+// home page (which search engines index as a duplicate). Only Apache's .htaccess does
+// this, so the check is skipped against `pnpm preview`, whose SPA fallback answers 200.
+if (FETCH_BASE === SITE_URL) {
+    const missing = `${FETCH_BASE}/this-page-does-not-exist-${expectedRevision.slice(0, 8)}/`
+    const response = await fetch(missing, {cache: 'no-store'})
+    const body = await response.text()
+    if (response.status !== 404 || !body.includes('name="robots" content="noindex"')) {
+        throw new Error(`${missing} returned HTTP ${response.status}; expected 404 with the noindex not-found page.`)
+    }
+}
+
 console.log(`verified ${FETCH_BASE} at revision ${expectedRevision} (${PAGE_ROUTES.length} pages, ${FILE_ROUTES.length} files)`)
