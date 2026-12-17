@@ -1,8 +1,10 @@
 {
+  "experienceYears": "14+",
   "personal": {
     "name": "Uladzimir Biarnatski",
     "title": "Front-end Developer",
     "homeSubtitle": "UI Engineer / Front-end Developer",
+    "siteTagline": "Front-end developer, cyclist and photo lover.",
     "homeMeta": "{experienceYears} years in front-end, working remotely from Europe. Vue and TypeScript, UI engineering, performance-first.",
     "location": "Europe / Remote",
     "contacts": {

@@ -136,6 +136,9 @@ jobs:
       - name: Generate CV PDF (A4)
         run: pnpm run cv:pdf
 
+      - name: Generate share cards
+        run: pnpm run og:cards
+
       - name: Generate deployment metadata
         run: pnpm run deploy:metadata
         env:

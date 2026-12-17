@@ -8,8 +8,10 @@ import rawCvData from './cv.json'
  *   home page description all say it. Bumping it once a year should touch one line.
  * - A fixed string, not a value computed from the current date: the site is
  *   prerendered, and a number that changes between build and visit would flip on hydration.
+ * - Kept in `cv.json`, not here: build scripts read it too (the CV share card), and they
+ *   can read JSON but not TypeScript.
  */
-export const EXPERIENCE_YEARS = '14+'
+export const EXPERIENCE_YEARS = rawCvData.experienceYears
 
 const EXPERIENCE_YEARS_TOKEN = '{experienceYears}'
 

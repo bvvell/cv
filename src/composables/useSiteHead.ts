@@ -81,9 +81,13 @@ export function useSiteHead() {
         return ''
     })
 
+    // Rendered on deploy from `cv.json` by `scripts/generate-share-cards.mjs`.
     const fallbackImage = computed(() => {
         return baseUrl.value ? `${baseUrl.value}/images/og-default.jpg` : '/images/og-default.jpg'
     })
+
+    // Says what the fallback card shows: the name and the line under it.
+    const fallbackImageAlt = `${cvData.personal.name} — ${cvData.personal.siteTagline}`
 
     const resolvedMeta = computed(() => {
         // Default route meta is defined in `src/router/index.ts` per page.
@@ -130,13 +134,29 @@ export function useSiteHead() {
                 description: copy.seoNotFoundDescription,
                 url: baseUrl.value ? `${baseUrl.value}${postUrlPath}` : '',
                 image,
-                imageAlt: cvData.personal.name,
+                imageAlt: fallbackImageAlt,
                 publishedTime: undefined,
                 type: 'website'
             }
         }
 
-        return {title, description, url, image, imageAlt: cvData.personal.name, publishedTime: undefined, type}
+        // Why its own card: a CV link sent to a recruiter should preview as the CV.
+        // `scripts/generate-share-cards.mjs` renders it on deploy, next to `cv.pdf`.
+        if (route.name === 'cv') {
+            const cvImage = '/images/og-cv.jpg'
+            return {
+                title,
+                description,
+                url,
+                image: baseUrl.value ? `${baseUrl.value}${cvImage}` : cvImage,
+                // Says what the card shows, from the same `cv.json` fields the card is drawn from.
+                imageAlt: `${cvData.personal.name} — CV, ${cvData.personal.homeSubtitle}. ${cvData.personal.homeMeta}`,
+                publishedTime: undefined,
+                type
+            }
+        }
+
+        return {title, description, url, image, imageAlt: fallbackImageAlt, publishedTime: undefined, type}
     })
 
     useHead(() => {
@@ -305,9 +325,9 @@ export function useSiteHead() {
             {name: 'twitter:image:alt', content: meta.imageAlt}
         ]
 
-        // Why dims only for the shared fallback: it is generated at exactly 1200×630,
+        // Why dims only for the shared fallback and the CV card: both are exactly 1200×630,
         // while each post cover has its own (varying) dimensions.
-        if (meta.image === fallbackImage.value) {
+        if (meta.image === fallbackImage.value || route.name === 'cv') {
             metaTags.push(
                 {property: 'og:image:width', content: '1200'},
                 {property: 'og:image:height', content: '630'}
