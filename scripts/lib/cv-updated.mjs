@@ -9,7 +9,8 @@ import {execFileSync} from 'node:child_process'
  * - One source for every place that shows it: the "updated" line on the CV page and in
  *   its JSON-LD (via `vite.config.js`), and the sitemap's `lastmod` for `/cv/`.
  * - A shallow clone would report its single commit for any file, which is a wrong date
- *   that looks right, so it fails the build instead. CI checks out with full history.
+ *   that looks right, so it fails the build instead. The deploy job checks out full history;
+ *   PR CI does not build, so its shallow checkout never gets here.
  */
 const CV_CONTENT_FILES = ['src/data/cv.json']
 

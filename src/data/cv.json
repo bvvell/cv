@@ -75,7 +75,7 @@
         "Primary developer on 7 of these apps, from first screens to production support",
         "Built configuration workflows for marketing campaigns, reward and eligibility rules, user tiers and balances, promo codes, plus reporting views with filters, charts and Excel/CSV export",
         "Implemented RBAC with Keycloak: routes, navigation, actions and forms adapt to the user's permissions and the selected brand",
-        "Review teammates' code and onboarded 3 new developers onto the platform",
+        "Review teammates' code; onboarded 3 new developers onto the platform",
         "Rolled out AI review of merge requests and shared code-style rules to every front-end project: each project keeps its own rules, and the reviewer checks each change against them; wrote Claude Code skills the team shares, such as a local pre-merge review",
         "Before the move to micro-frontends (2019–2021): maintained an AngularJS project, built a Vue 2 storefront for virtual products, worked on the monolithic back office"
       ],
