@@ -74,6 +74,10 @@ jobs:
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
+        with:
+          # Why full history: the CV's "updated" date is the last commit that touched
+          # its content (scripts/lib/cv-updated.mjs); a shallow clone fails the build.
+          fetch-depth: 0
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v6

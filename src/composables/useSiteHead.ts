@@ -217,7 +217,8 @@ export function useSiteHead() {
                 name: `${cvData.personal.name} — CV`,
                 url: base ? `${base}/cv/` : undefined,
                 isPartOf: {'@id': websiteId},
-                mainEntity: {'@id': personId}
+                mainEntity: {'@id': personId},
+                dateModified: cvData.updatedAt.iso
             })
         }
 

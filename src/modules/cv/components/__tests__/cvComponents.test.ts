@@ -54,4 +54,20 @@ describe('cv presentational components', () => {
         expect(wrapper.text()).toContain('a@b.com')
         expect(wrapper.text()).toContain('LinkedIn')
     })
+
+    it('shows when the CV was updated next to the PDF link', () => {
+        const wrapper = mount(CvHeader, {
+            props: {
+                personal: {
+                    name: 'Uladzimir Biarnatski',
+                    location: 'Europe / Remote',
+                    contacts: {email: 'a@b.com', linkedin: 'https://linkedin.com/in/x', telegram: 'https://t.me/x'}
+                },
+                updatedAt: {iso: '2026-12-17', label: '17 December 2026'}
+            }
+        })
+        const time = wrapper.get('.cv-pdf time')
+        expect(time.attributes('datetime')).toBe('2026-12-17')
+        expect(wrapper.get('.cv-pdf').text()).toContain('updated 17 December 2026')
+    })
 })

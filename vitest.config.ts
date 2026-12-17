@@ -15,6 +15,10 @@ import {defineConfig} from 'vitest/config'
  */
 export default defineConfig({
     plugins: [vue()],
+    // Why a fixed date: tests must not depend on git history; the real one comes from `vite.config.js`.
+    define: {
+        __CV_UPDATED_AT__: JSON.stringify('2026-01-02'),
+    },
     resolve: {
         alias: {
             '@': fileURLToPath(new URL('./src', import.meta.url)),

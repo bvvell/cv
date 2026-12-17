@@ -16,13 +16,37 @@ export const EXPERIENCE_YEARS = rawCvData.experienceYears
 const EXPERIENCE_YEARS_TOKEN = '{experienceYears}'
 
 /**
- * CV data from `cv.json` with `{experienceYears}` filled in.
+ * `cv.json` with `{experienceYears}` filled in.
  *
  * Why:
  * - `cv.json` stays plain content; the token lets its strings mention the number
  *   without repeating it. Import CV data from here, not from the JSON directly,
  *   so no consumer ever sees the raw token.
  */
-export const cvData = JSON.parse(
+const filledCvData = JSON.parse(
     JSON.stringify(rawCvData).split(EXPERIENCE_YEARS_TOKEN).join(EXPERIENCE_YEARS)
 ) as typeof rawCvData
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+/**
+ * `2026-12-17` → `17 December 2026`.
+ *
+ * Why by hand, not `toLocaleDateString`: the page is prerendered in Node and hydrated
+ * in the browser, and their locale data can format the same date differently.
+ */
+export const formatCvDate = (iso: string): string => {
+    const [year, month, day] = iso.split('-').map(Number)
+    return `${day} ${MONTHS[month - 1]} ${year}`
+}
+
+/**
+ * CV data with placeholders filled in, plus the date its content last changed.
+ *
+ * Why `updatedAt` lives here: the CV page and its JSON-LD both show it, and both
+ * already read CV data from this module; the date itself comes from git at build time.
+ */
+export const cvData = {
+    ...filledCvData,
+    updatedAt: {iso: __CV_UPDATED_AT__, label: formatCvDate(__CV_UPDATED_AT__)}
+}
