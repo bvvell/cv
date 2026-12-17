@@ -27,6 +27,9 @@
       <!-- Why: the PDF is the copy people forward; the printed page is that PDF, so the link stays off paper. -->
       <span class="cv-pdf">
         <a href="/cv.pdf">Download PDF</a>
+        <template v-if="updatedAt">
+          · updated <time :datetime="updatedAt.iso">{{ updatedAt.label }}</time>
+        </template>
       </span>
     </div>
   </div>
@@ -34,10 +37,11 @@
 
 <script setup lang="ts">
 // Why: top CV block — name, role and quick contact info, plus the PDF link on screen.
-import type {Personal} from './cvHeader.types'
+import type {CvUpdatedAt, Personal} from './cvHeader.types'
 
 defineProps<{
   personal: Personal
+  updatedAt?: CvUpdatedAt
 }>()
 </script>
 

@@ -22,7 +22,10 @@
         Home
       </router-link>
       <article class="cv-body">
-        <cv-header :personal="cvData.personal" />
+        <cv-header
+          :personal="cvData.personal"
+          :updated-at="cvData.updatedAt"
+        />
         <cv-summary
           :summary="cvData.summary"
           :core-stack="cvData.coreStack"

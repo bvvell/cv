@@ -118,6 +118,7 @@ A cover in the site's style (1200×630 OG card, optional sparkline) can be rende
 | `pnpm test:e2e` | Browser smoke test of key pages against the built site (Playwright) |
 | `pnpm test:bundle` | Fail if any JS chunk exceeds the gzip budget |
 | `pnpm cv:pdf` | Render `dist/cv.pdf` from the `/cv/` page (Playwright) |
+| `pnpm og:cards` | Render the share cards `dist/images/og-default.jpg` and `og-cv.jpg` from `cv.json` (Playwright) |
 | `pnpm post:cover` | Render a post cover (OG card) |
 | `pnpm images:optimize` | Generate `.webp` variants for post images |
 | `pnpm release` | Bump the patch version, commit and tag (used by CI) |

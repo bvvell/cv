@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import {resolveSiteEnv} from './lib/site-env.mjs'
+import {cvUpdatedAt} from './lib/cv-updated.mjs'
 
 /**
  * Generates `dist/sitemap.xml`, `dist/robots.txt`, copies `.htaccess` and moves the
@@ -56,8 +57,8 @@ const postRoutes = posts.map(postPath)
 const routes = Array.from(new Set([...staticRoutes, ...postRoutes])).map(withTrailingSlash)
 
 // Why lastmod: a post changes on its publish date, and a post list or the home page
-// (which shows the latest posts) changes when its newest post appears. The CV has no
-// such date, so it gets the build date.
+// (which shows the latest posts) changes when its newest post appears. The CV changes
+// when its content was last committed; see `scripts/lib/cv-updated.mjs`.
 const dateByRoute = new Map()
 const raise = (route, date) => {
     if (!date) return
@@ -69,6 +70,7 @@ for (const post of posts) {
     raise(post.locale === 'ru' ? '/posts/ru/' : '/posts/', post.date)
     raise('/', post.date)
 }
+raise('/cv/', cvUpdatedAt())
 const buildDate = new Date().toISOString().slice(0, 10)
 const lastmodFor = (route) => dateByRoute.get(route) || buildDate
 

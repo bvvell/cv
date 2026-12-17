@@ -1,8 +1,10 @@
 {
+  "experienceYears": "14+",
   "personal": {
     "name": "Uladzimir Biarnatski",
     "title": "Front-end Developer",
     "homeSubtitle": "UI Engineer / Front-end Developer",
+    "siteTagline": "Front-end developer, cyclist and photo lover.",
     "homeMeta": "{experienceYears} years in front-end, working remotely from Europe. Vue and TypeScript, UI engineering, performance-first.",
     "location": "Europe / Remote",
     "contacts": {
@@ -15,7 +17,7 @@
       "youtube": "https://www.youtube.com/@vodhulle"
     }
   },
-  "summary": "Front-end developer with {experienceYears} years of experience, since 2019 on internal back-office platforms built with Vue and TypeScript. Primary developer on 7 of 15+ Vue micro-frontends, owning them end to end, from first screens to migrations and production support. Focused on maintainable code, reliable API integrations and consistent UI across many apps. Comfortable with design systems, performance-conscious builds (bundle budgets, offline precaching) and distributed teams.",
+  "summary": "Front-end developer with {experienceYears} years of experience, since 2019 on internal back-office platforms built with Vue and TypeScript. Primary developer on 7 of 15+ Vue micro-frontends, owning them end to end, from first screens to migrations and production support. Brought shared code-style rules and AI review of merge requests to every front-end project of the team. Comfortable with design systems, performance-conscious builds (bundle budgets, offline precaching) and distributed teams.",
   "coreStack": ["Vue 3", "TypeScript", "Pinia", "Vite", "Micro-frontends (single-spa)", "Element Plus", "REST APIs", "Vitest", "Playwright"],
   "skills": {
     "title": "Skills",
@@ -73,8 +75,8 @@
         "Primary developer on 7 of these apps, from first screens to production support",
         "Built configuration workflows for marketing campaigns, reward and eligibility rules, user tiers and balances, promo codes, plus reporting views with filters, charts and Excel/CSV export",
         "Implemented RBAC with Keycloak: routes, navigation, actions and forms adapt to the user's permissions and the selected brand",
-        "Review teammates' code (layout, logic, readability) and help new developers get into the codebase",
-        "Added AI review to merge requests: each project keeps its own rules and a prompt, and the reviewer checks the change against them; wrote Claude Code skills the team shares, such as a local pre-merge review",
+        "Review teammates' code; onboarded 3 new developers onto the platform",
+        "Rolled out AI review of merge requests and shared code-style rules to every front-end project: each project keeps its own rules, and the reviewer checks each change against them; wrote Claude Code skills the team shares, such as a local pre-merge review",
         "Before the move to micro-frontends (2019–2021): maintained an AngularJS project, built a Vue 2 storefront for virtual products, worked on the monolithic back office"
       ],
       "tags": [
@@ -132,8 +134,8 @@
         "summary": "Internal admin apps for marketing and support teams: campaign and reward configuration, catalog and order management, reporting. Each app is deployed as an independent micro-frontend.",
         "contribution": [
           "Built a catalog and order management app: offers with limits and schedules, orders, image upload, participant statistics",
-          "Moved legacy apps from vue-cli to Vite, onto ESLint flat config with shared code-style rules and typed API clients, without stopping feature work",
-          "Replaced unsafe v-html rendering with components, closing XSS vectors in audit tables and content views",
+          "Migrated two legacy apps from vue-cli to Vite and up to the shared template's Vue, Pinia and Element Plus versions, without pausing feature work",
+          "Removed every v-html from two apps I own: audit tables and content views now render through components and slots, closing their XSS vectors",
           "Moved the styling of common UI elements into shared design tokens with per-app overrides, so the same elements look the same across apps; aligned the UI with the Figma designs",
           "Contributed to the shared layer: auth and error handling in the host shell, a shared date package (ESM + CJS)"
         ],
@@ -147,7 +149,7 @@
           "Main front-end developer 2021–2024: built and maintained most of the configuration and reporting pages",
           "Business reports and user statistics with filters, breakdowns, charts and CSV export",
           "User and partner settings management with validation",
-          "Wrote and maintained most of the Cypress e2e suite"
+          "Maintained the Cypress e2e suite as the UI changed"
         ],
         "stack": "Vue 2, Vuex, Element UI, Chart.js, Cypress"
       },

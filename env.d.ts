@@ -15,6 +15,9 @@ declare module '*.md' {
   export default component
 }
 
+// Date the CV content last changed (`YYYY-MM-DD`), set at build time; read it via `cvData.updatedAt`.
+declare const __CV_UPDATED_AT__: string
+
 interface ImportMetaEnv {
   // Canonical origin for canonical/OG URLs; see `useSiteHead`.
   readonly VITE_SITE_URL?: string

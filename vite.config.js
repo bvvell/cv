@@ -5,6 +5,7 @@ import vue from '@vitejs/plugin-vue'
 import Markdown from 'unplugin-vue-markdown/vite'
 import Shiki from '@shikijs/markdown-it'
 import {glueDashes, typograph} from './scripts/typography.mjs'
+import {cvUpdatedAt} from './scripts/lib/cv-updated.mjs'
 
 async function listFilesRecursive(dir) {
     const entries = await fs.promises.readdir(dir, {withFileTypes: true})
@@ -148,6 +149,10 @@ const postRoutes = Array.isArray(postsIndex)
     : []
 
 export default defineConfig(() => ({
+    define: {
+        // Read through `cvData.updatedAt`; see `scripts/lib/cv-updated.mjs`.
+        __CV_UPDATED_AT__: JSON.stringify(cvUpdatedAt())
+    },
     plugins: [
         vue({
             include: [/\.vue$/, /\.md$/]

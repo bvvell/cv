@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import {pathToFileURL} from 'node:url'
 
 /**
  * Renders a 1200x630 post cover (OG card) with Playwright and writes it as JPEG.
@@ -22,6 +23,9 @@ import path from 'node:path'
  *
  * `--out` overrides the derived path; run `pnpm images:optimize` afterwards
  * to get the `.webp` sibling.
+ *
+ * `renderCovers` is exported for other cards in the same style (`generate-share-cards.mjs`);
+ * a cover with `html` skips the layout here and renders that page, at the same size.
  */
 const root = process.cwd()
 
@@ -31,7 +35,7 @@ const JPEG_QUALITY = 90
 
 // Mirrors the light palette in `src/styles/_tokens.scss`; `highlight` is the one
 // colour, used for the data the card carries.
-const TOKENS = {
+export const TOKENS = {
   paper: '#f8f6f1',
   ink: '#1a1815',
   inkBody: '#3a3631',
@@ -78,7 +82,7 @@ const parseArgs = (argv) => {
   return args
 }
 
-const escapeHtml = (value) => String(value)
+export const escapeHtml = (value) => String(value)
   .replace(/&/g, '&amp;')
   .replace(/</g, '&lt;')
   .replace(/>/g, '&gt;')
@@ -150,7 +154,7 @@ const renderLetters = (raw) => {
     </svg>`
 }
 
-const renderFontFaces = () => FONT_SUBSETS
+export const renderFontFaces = () => FONT_SUBSETS
   .map(([subset, range]) => {
     const data = fs.readFileSync(path.join(FONT_DIR, `golos-text-${subset}-wght-normal.woff2`)).toString('base64')
     return `@font-face {
@@ -253,7 +257,7 @@ const renderCover = async (browser, sharp, args) => {
     viewport: {width: WIDTH, height: HEIGHT},
     deviceScaleFactor: 2
   })
-  await page.setContent(renderPage({
+  await page.setContent(args.html ?? renderPage({
     eyebrow: args.eyebrow,
     title: args.title,
     subtitle: args.subtitle,
@@ -274,6 +278,20 @@ const renderCover = async (browser, sharp, args) => {
   console.log(`cover: ${path.relative(root, outPath)}`)
 }
 
+export async function renderCovers(covers) {
+  const {chromium} = await import('playwright')
+  const sharp = (await import('sharp')).default
+
+  const browser = await chromium.launch()
+  try {
+    for (const cover of covers) {
+      await renderCover(browser, sharp, cover)
+    }
+  } finally {
+    await browser.close()
+  }
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2))
   const covers = 'all' in args
@@ -286,19 +304,11 @@ async function main() {
     return
   }
 
-  const {chromium} = await import('playwright')
-  const sharp = (await import('sharp')).default
-
-  const browser = await chromium.launch()
-  try {
-    for (const cover of covers) {
-      await renderCover(browser, sharp, cover)
-    }
-  } finally {
-    await browser.close()
-  }
-
+  await renderCovers(covers)
   console.log('run `pnpm images:optimize` for the webp siblings')
 }
 
-await main()
+// Why the guard: other scripts import `renderCovers`; only a direct run is the CLI.
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await main()
+}

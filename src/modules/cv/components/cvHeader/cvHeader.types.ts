@@ -16,3 +16,9 @@ export interface Personal {
         telegram: string
     }
 }
+
+/** When the CV content last changed: `iso` for `<time datetime>`, `label` to show. */
+export interface CvUpdatedAt {
+    iso: string
+    label: string
+}
