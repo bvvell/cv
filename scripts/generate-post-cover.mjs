@@ -64,6 +64,7 @@ const usage = `Usage: node scripts/generate-post-cover.mjs --title <text> (--slu
   --caption    Small line under the sparkline
   --data       Comma-separated numbers; omit to render the card without a chart
   --letters    Space-separated letters set along a wave instead of a chart
+  --tree       Add a small holiday tree on the right side
   --all        Re-render every cover in scripts/post-covers.json
 `
 
@@ -154,6 +155,20 @@ const renderLetters = (raw) => {
     </svg>`
 }
 
+const renderTree = () => `
+    <svg class="tree" viewBox="0 0 160 220" width="140" height="193" aria-hidden="true">
+      <path d="M80 16 L83 30 L97 30 L86 39 L90 53 L80 44 L70 53 L74 39 L63 30 L77 30 Z"
+            fill="${TOKENS.highlight}"/>
+      <path d="M80 58 L102 96 L93 96 L118 142 L106 142 L136 190 L24 190 L54 142 L42 142 L67 96 L58 96 Z"
+            fill="none" stroke="${TOKENS.highlight}" stroke-width="5"
+            stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M80 190 L80 214 M66 214 L94 214"
+            fill="none" stroke="${TOKENS.ink}" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="80" cy="114" r="5" fill="${TOKENS.ink}"/>
+      <circle cx="64" cy="160" r="5" fill="${TOKENS.ink}"/>
+      <circle cx="96" cy="160" r="5" fill="${TOKENS.ink}"/>
+    </svg>`
+
 export const renderFontFaces = () => FONT_SUBSETS
   .map(([subset, range]) => {
     const data = fs.readFileSync(path.join(FONT_DIR, `golos-text-${subset}-wght-normal.woff2`)).toString('base64')
@@ -166,8 +181,9 @@ export const renderFontFaces = () => FONT_SUBSETS
   })
   .join('\n')
 
-const renderPage = ({eyebrow, title, subtitle, caption, values, letters}) => {
+const renderPage = ({eyebrow, title, subtitle, caption, values, letters, tree}) => {
   const chart = letters ? renderLetters(letters) : renderChart(values)
+  const treeSvg = tree ? renderTree() : ''
   const foot = caption
     ? `<div class="foot"><span class="caption">${escapeHtml(caption)}</span></div>`
     : ''
@@ -211,6 +227,7 @@ const renderPage = ({eyebrow, title, subtitle, caption, values, letters}) => {
   }
   .chart-row { display: flex; align-items: flex-end; gap: 28px; }
   .chart { display: block; }
+  .tree { position: absolute; right: 84px; bottom: 110px; width: 140px; height: auto; }
   .foot {
     display: flex; align-items: baseline; justify-content: space-between;
     margin-top: 26px;
@@ -229,6 +246,7 @@ const renderPage = ({eyebrow, title, subtitle, caption, values, letters}) => {
     ${chart ? `<div class="chart-row">${chart}</div>` : ''}
     ${foot}
   </div>
+  ${treeSvg}
 </div>`
 }
 
@@ -263,7 +281,8 @@ const renderCover = async (browser, sharp, args) => {
     subtitle: args.subtitle,
     caption: args.caption,
     values,
-    letters: args.letters
+    letters: args.letters,
+    tree: 'tree' in args
   }), {waitUntil: 'load'})
   await page.evaluate(() => document.fonts.ready)
 
